@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111916" />
+    <meta name="description" content="Analítica web privada y sin cookies." />
+    <title>Yucayeque — Analítica privada</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Yucayeque inicio">
+          <span class="brand-mark" aria-hidden="true">y</span>
+          <span>yucayeque<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">ESPACIO DE TRABAJO</div>
+        <button class="site-switcher" type="button">
+          <span class="site-dot"></span>
+          <span class="site-switcher-copy">
+            <strong>mi-sitio.com</strong>
+            <small>Sitio de demostración</small>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <nav class="navigation" aria-label="Navegación principal">
+          <a class="nav-item active" href="#overview"><span>◫</span> Resumen</a>
+          <a class="nav-item" href="#pages"><span>▤</span> Páginas</a>
+          <a class="nav-item" href="#referrers"><span>↗</span> Fuentes</a>
+          <a class="nav-item" href="#install"><span>⌘</span> Instalación</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="privacy-icon">✳</span>
+            <div>
+              <strong>Privacidad primero</strong>
+              <small>Sin cookies. Sin perfiles.</small>
+            </div>
+          </div>
+          <div class="profile">
+            <span class="avatar">Y</span>
+            <span><strong>Tu espacio</strong><small>Plan comunitario</small></span>
+            <span class="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumbs">Sitios <span>/</span> <strong>mi-sitio.com</strong></div>
+          <div class="topbar-actions">
+            <span class="live-status"><span></span> ACTUALIZADO EN VIVO</span>
+            <button class="icon-button" aria-label="Ayuda" type="button">?</button>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> ANALÍTICA DEL SITIO</div>
+            <h1>Tu sitio, <em>en perspectiva.</em></h1>
+            <p class="subtitle">Lo importante de tu tráfico, sin invadir la privacidad de nadie.</p>
+          </div>
+          <button class="date-button" type="button"><span>◷</span> Últimas 24 horas <span class="chevron">⌄</span></button>
+        </section>
+
+        <div class="notice" id="status-notice" role="status" hidden></div>
+
+        <section class="metric-grid" aria-label="Métricas principales">
+          <article class="metric-card primary-metric">
+            <div class="metric-topline"><span>VISTAS DE PÁGINA</span><span class="metric-icon">↗</span></div>
+            <div class="metric-value" id="pageviews">—</div>
+            <div class="metric-foot"><span class="metric-caption">durante las últimas 24 horas</span><span class="metric-live"><i></i> en directo</span></div>
+            <div class="sparkline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-topline"><span>PÁGINAS CON TRÁFICO</span><span class="metric-icon muted-icon">▤</span></div>
+            <div class="metric-value" id="pages-count">—</div>
+            <div class="metric-foot"><span class="metric-caption">rutas únicas vistas</span><span class="metric-badge">24 h</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-topline"><span>FUENTES DE TRÁFICO</span><span class="metric-icon muted-icon">⌁</span></div>
+            <div class="metric-value" id="referrers-count">—</div>
+            <div class="metric-foot"><span class="metric-caption">orígenes identificados</span><span class="metric-badge">24 h</span></div>
+          </article>
+        </section>
+
+        <section class="panel traffic-panel">
+          <div class="panel-heading">
+            <div><h2>Ritmo del sitio</h2><p>Vistas de página por hora</p></div>
+            <span class="chart-legend"><i></i> Vistas</span>
+          </div>
+          <div class="chart" id="hourly-chart" aria-label="Gráfico de vistas por hora"></div>
+        </section>
+
+        <section class="table-grid">
+          <article class="panel data-panel" id="pages">
+            <div class="panel-heading">
+              <div><h2>Páginas principales</h2><p>Qué está leyendo tu audiencia</p></div>
+              <a class="text-link" href="#pages">Ver páginas <span>→</span></a>
+            </div>
+            <div class="table-head"><span>PÁGINA</span><span>VISTAS</span></div>
+            <div id="top-pages" class="data-rows"></div>
+          </article>
+          <article class="panel data-panel" id="referrers">
+            <div class="panel-heading">
+              <div><h2>De dónde vienen</h2><p>Orígenes de referencia</p></div>
+              <a class="text-link" href="#referrers">Ver fuentes <span>→</span></a>
+            </div>
+            <div class="table-head"><span>ORIGEN</span><span>VISTAS</span></div>
+            <div id="top-referrers" class="data-rows"></div>
+          </article>
+        </section>
+
+        <section class="install-panel" id="install">
+          <div class="install-copy">
+            <span class="install-symbol">⌘</span>
+            <div><h2>¿Aún no llegan datos?</h2><p>Instala el tracker ligero y empieza a ver tu tráfico, con privacidad desde el diseño y sin cookies.</p></div>
+          </div>
+          <code>&lt;script defer src="…/tracker.js" data-site-id="mi-sitio"&gt;&lt;/script&gt;</code>
+        </section>
+        <footer><span>Hecho para una web más humana.</span><span>Los datos son tuyos <b>·</b> La privacidad también</span></footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
